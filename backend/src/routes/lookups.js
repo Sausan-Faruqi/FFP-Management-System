@@ -63,4 +63,21 @@ router.get('/campaigns', AE, async (req, res, next) => {
   } catch (err) { handleDbError(err, res, next); }
 });
 
+// GET /api/lookups/donations -> donations that still have something to give out
+// (money with a balance left, or any in-kind donation). Distribution form dropdown. A,E
+router.get('/donations', AE, async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT d.donation_id, dn.donor_name, d.donation_type, d.item_description,
+              CASE WHEN d.donation_type = 'Monetary' THEN d.amount - COALESCE(x.total, 0) END AS remaining
+         FROM donation d
+         JOIN donor dn ON dn.donor_id = d.donor_id
+         LEFT JOIN (SELECT donation_id, SUM(amount_distributed) AS total FROM distribution GROUP BY donation_id) x
+                ON x.donation_id = d.donation_id
+        WHERE d.donation_type = 'In-kind' OR d.amount - COALESCE(x.total, 0) > 0
+        ORDER BY d.donation_id DESC`);
+    res.json(rows);
+  } catch (err) { handleDbError(err, res, next); }
+});
+
 module.exports = router;

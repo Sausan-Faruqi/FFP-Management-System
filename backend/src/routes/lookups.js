@@ -1,17 +1,36 @@
 // backend/src/routes/lookups.js
 // Small lists used to fill dropdowns. Mounted at /api/lookups in index.js.
-// More lookups (active volunteers, open campaigns, ...) are added here in later modules.
+// More lookups are added here in later modules.
 const router = require('express').Router();
 const db = require('../db');
 const { authenticate, authorize } = require('../middleware/auth');
 const { handleDbError } = require('../utils/http');
 
 router.use(authenticate);
+const AC = authorize('Administrator', 'Coordinator');
 
-// GET /api/lookups/staff -> only id + name (for the campaign-lead dropdown). A,C
-router.get('/staff', authorize('Administrator', 'Coordinator'), async (req, res, next) => {
+// GET /api/lookups/staff -> id + name only (campaign-lead dropdown). A,C
+router.get('/staff', AC, async (req, res, next) => {
   try {
     const { rows } = await db.query('SELECT staff_id, full_name FROM staff ORDER BY full_name');
+    res.json(rows);
+  } catch (err) { handleDbError(err, res, next); }
+});
+
+// GET /api/lookups/volunteers -> ACTIVE volunteers only (new-assignment dropdown). A,C
+router.get('/volunteers', AC, async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      "SELECT volunteer_id, full_name FROM volunteer WHERE status = 'Active' ORDER BY full_name");
+    res.json(rows);
+  } catch (err) { handleDbError(err, res, next); }
+});
+
+// GET /api/lookups/open-campaigns -> Planned/Ongoing campaigns only (new-assignment dropdown). A,C
+router.get('/open-campaigns', AC, async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      "SELECT campaign_id, campaign_name FROM campaign WHERE status IN ('Planned','Ongoing') ORDER BY campaign_name");
     res.json(rows);
   } catch (err) { handleDbError(err, res, next); }
 });

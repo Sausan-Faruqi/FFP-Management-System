@@ -19,6 +19,7 @@ function clean(v) {
 const uniqueMessages = {
   volunteer_phone_key: 'That phone number is already used by another volunteer.',
   volunteer_email_key: 'That email is already used by another volunteer.',
+  volunteer_assignment_volunteer_id_campaign_id_key: 'This volunteer is already assigned to that campaign.',
 };
 
 // Converts a PostgreSQL error into a clean JSON reply. Never sends stack traces.

@@ -12,6 +12,8 @@ app.get('/api/db-check',async(req,res,next)=>{try{await db.query('SELECT 1');res
 app.use('/api/auth',require('./routes/auth'));
 // ---- business routes (Phase C): one line per module ----
 app.use('/api/volunteers',require('./routes/volunteers'));
+app.use('/api/campaigns',require('./routes/campaigns'));
+app.use('/api/lookups',require('./routes/lookups'));
 // Temporary authorization test; not the final staff endpoint.
 app.get('/api/admin-check',authenticate,authorize('Administrator'),(req,res)=>res.json({message:'Administrator access granted'}));
 app.use((req,res)=>res.status(404).json({error:'Route not found'}));

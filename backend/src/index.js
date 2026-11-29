@@ -10,6 +10,8 @@ app.use(express.json({limit:'100kb'}));
 app.get('/api/health',(req,res)=>res.json({status:'ok'}));
 app.get('/api/db-check',async(req,res,next)=>{try{await db.query('SELECT 1');res.json({database:'connected'});}catch(err){next(err);}});
 app.use('/api/auth',require('./routes/auth'));
+// ---- business routes (Phase C): one line per module ----
+app.use('/api/volunteers',require('./routes/volunteers'));
 // Temporary authorization test; not the final staff endpoint.
 app.get('/api/admin-check',authenticate,authorize('Administrator'),(req,res)=>res.json({message:'Administrator access granted'}));
 app.use((req,res)=>res.status(404).json({error:'Route not found'}));

@@ -35,4 +35,23 @@ router.get('/open-campaigns', AC, async (req, res, next) => {
   } catch (err) { handleDbError(err, res, next); }
 });
 
+const AE = authorize('Administrator', 'Data Entry');
+
+// GET /api/lookups/donors -> all donors (donation form dropdown). A,E
+router.get('/donors', AE, async (req, res, next) => {
+  try {
+    const { rows } = await db.query('SELECT donor_id, donor_name, donor_type FROM donor ORDER BY donor_name');
+    res.json(rows);
+  } catch (err) { handleDbError(err, res, next); }
+});
+
+// GET /api/lookups/beneficiaries -> ACTIVE beneficiaries only (distribution form dropdown). A,E
+router.get('/beneficiaries', AE, async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      "SELECT beneficiary_id, full_name FROM beneficiary WHERE status = 'Active' ORDER BY full_name");
+    res.json(rows);
+  } catch (err) { handleDbError(err, res, next); }
+});
+
 module.exports = router;

@@ -54,4 +54,13 @@ router.get('/beneficiaries', AE, async (req, res, next) => {
   } catch (err) { handleDbError(err, res, next); }
 });
 
+// GET /api/lookups/campaigns -> every campaign except Cancelled (donation form dropdown). A,E
+router.get('/campaigns', AE, async (req, res, next) => {
+  try {
+    const { rows } = await db.query(
+      "SELECT campaign_id, campaign_name, status FROM campaign WHERE status <> 'Cancelled' ORDER BY campaign_name");
+    res.json(rows);
+  } catch (err) { handleDbError(err, res, next); }
+});
+
 module.exports = router;

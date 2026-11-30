@@ -13,12 +13,12 @@ export default function Donations() {
         },
       }]}
       fields={[
-        { key: 'donor_id', label: 'Donor', required: true, createOnly: true,
+        { key: 'donor_id', label: 'Donor', required: true,
           options: { url: '/donors', value: 'donor_id', label: (r) => r.donor_name } },
         { key: 'campaign_id', label: 'Campaign (optional)',
           options: { url: '/campaigns', value: 'campaign_id', label: (r) => r.campaign_name } },
         { key: 'donation_date', label: 'Date', type: 'date' },
-        { key: 'donation_type', label: 'Type', required: true, createOnly: true, default: 'Monetary', choices: ['Monetary', 'In-kind'] },
+        { key: 'donation_type', label: 'Type', required: true, default: 'Monetary', choices: ['Monetary', 'In-kind'] },
         { key: 'amount', label: 'Amount', type: 'number', showIf: (f) => f.donation_type === 'Monetary' },
         { key: 'item_description', label: 'Item description', type: 'textarea', showIf: (f) => f.donation_type === 'In-kind' },
         { key: 'payment_method', label: 'Payment method' },

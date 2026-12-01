@@ -14,6 +14,13 @@ app.use('/api/auth',require('./routes/auth'));
 app.use('/api/volunteers',require('./routes/volunteers'));
 app.use('/api/campaigns',require('./routes/campaigns'));
 app.use('/api/assignments',require('./routes/assignments'));
+app.use('/api/donors',require('./routes/donors'));
+app.use('/api/beneficiaries',require('./routes/beneficiaries'));
+app.use('/api/donations',require('./routes/donations'));
+app.use('/api/distributions',require('./routes/distributions'));
+app.use('/api/staff',require('./routes/staff'));
+app.use('/api/reports',require('./routes/reports'));
+app.use('/api/dashboard',require('./routes/dashboard'));
 app.use('/api/lookups',require('./routes/lookups'));
 // Temporary authorization test; not the final staff endpoint.
 app.get('/api/admin-check',authenticate,authorize('Administrator'),(req,res)=>res.json({message:'Administrator access granted'}));

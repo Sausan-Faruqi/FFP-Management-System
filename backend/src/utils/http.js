@@ -19,6 +19,8 @@ function clean(v) {
 const uniqueMessages = {
   volunteer_phone_key: 'That phone number is already used by another volunteer.',
   volunteer_email_key: 'That email is already used by another volunteer.',
+  staff_username_key: 'That username is already taken.',
+  staff_email_key: 'That email is already used by another staff member.',
   volunteer_assignment_volunteer_id_campaign_id_key: 'This volunteer is already assigned to that campaign.',
 };
 

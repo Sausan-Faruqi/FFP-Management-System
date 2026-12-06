@@ -1,0 +1,163 @@
+{
+  "database": "ffp_test_db",
+  "timestamp": "2026-12-06T20:46:09.696Z",
+  "counts": {
+    "PASS": 38,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "results": [
+    {
+      "name": "Coordinator cannot create volunteer",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry cannot create campaign",
+      "status": "PASS"
+    },
+    {
+      "name": "Volunteer create",
+      "status": "PASS"
+    },
+    {
+      "name": "Volunteer update and read",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate phone rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing volunteer name rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Campaign create",
+      "status": "PASS"
+    },
+    {
+      "name": "Campaign update",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid campaign dates rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Assignment create via procedure",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate assignment rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Assignment hours update",
+      "status": "PASS"
+    },
+    {
+      "name": "Assignment delete",
+      "status": "PASS"
+    },
+    {
+      "name": "Volunteer soft deactivation",
+      "status": "PASS"
+    },
+    {
+      "name": "Inactive volunteer assignment rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Unreferenced campaign delete",
+      "status": "PASS"
+    },
+    {
+      "name": "Donor create",
+      "status": "PASS"
+    },
+    {
+      "name": "Donor update",
+      "status": "PASS"
+    },
+    {
+      "name": "Beneficiary create",
+      "status": "PASS"
+    },
+    {
+      "name": "Beneficiary update",
+      "status": "PASS"
+    },
+    {
+      "name": "Monetary donation procedure",
+      "status": "PASS"
+    },
+    {
+      "name": "In-kind donation procedure",
+      "status": "PASS"
+    },
+    {
+      "name": "Negative donation rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing in-kind description rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Distribution procedure",
+      "status": "PASS"
+    },
+    {
+      "name": "Excess distribution trigger",
+      "status": "PASS"
+    },
+    {
+      "name": "Remaining balance after rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "Distribution update",
+      "status": "PASS"
+    },
+    {
+      "name": "Donation reduction below distributed total rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Linked donor deletion rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Beneficiary soft deactivation",
+      "status": "PASS"
+    },
+    {
+      "name": "Inactive beneficiary distribution rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Unlinked donor create/delete",
+      "status": "PASS"
+    },
+    {
+      "name": "Non-admin staff creation forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff create and hash hidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff update",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff password reset and login",
+      "status": "PASS"
+    },
+    {
+      "name": "Staff delete",
+      "status": "PASS"
+    }
+  ]
+}

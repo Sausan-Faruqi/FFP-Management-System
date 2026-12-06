@@ -1,0 +1,77 @@
+PASS API health
+PASS Database connectivity
+PASS Anonymous access rejected
+PASS Invalid login rejected
+PASS Administrator: login
+PASS Administrator: identity
+PASS Administrator: dashboard
+PASS Administrator: GET /volunteers
+PASS Administrator: GET /campaigns
+PASS Administrator: GET /assignments
+PASS Administrator: GET /donors
+PASS Administrator: GET /donations
+PASS Administrator: GET /beneficiaries
+PASS Administrator: GET /distributions
+PASS Administrator: GET /staff
+PASS Administrator: GET /reports/campaigns
+PASS Administrator: GET /reports/donations
+PASS Administrator: GET /reports/volunteers
+PASS Administrator: GET /lookups/staff
+PASS Administrator: GET /lookups/volunteers
+PASS Administrator: GET /lookups/open-campaigns
+PASS Administrator: GET /lookups/donors
+PASS Administrator: GET /lookups/beneficiaries
+PASS Administrator: GET /lookups/campaigns
+PASS Administrator: GET /lookups/donations
+PASS Administrator: volunteers detail
+PASS Administrator: campaigns detail
+PASS Administrator: assignments detail
+PASS Administrator: donors detail
+PASS Administrator: donations detail
+PASS Administrator: beneficiaries detail
+PASS Administrator: distributions detail
+PASS Administrator: staff detail
+PASS Donation balance arithmetic
+PASS Coordinator: login
+PASS Coordinator: identity
+PASS Coordinator: dashboard
+PASS Coordinator: GET /volunteers
+PASS Coordinator: GET /campaigns
+PASS Coordinator: GET /assignments
+PASS Coordinator: GET /donors
+PASS Coordinator: GET /donations
+PASS Coordinator: GET /beneficiaries
+PASS Coordinator: GET /distributions
+PASS Coordinator: GET /staff
+PASS Coordinator: GET /reports/campaigns
+PASS Coordinator: GET /reports/donations
+PASS Coordinator: GET /reports/volunteers
+PASS Coordinator: GET /lookups/staff
+PASS Coordinator: GET /lookups/volunteers
+PASS Coordinator: GET /lookups/open-campaigns
+PASS Coordinator: GET /lookups/donors
+PASS Coordinator: GET /lookups/beneficiaries
+PASS Coordinator: GET /lookups/campaigns
+PASS Coordinator: GET /lookups/donations
+PASS Data Entry: login
+PASS Data Entry: identity
+PASS Data Entry: dashboard
+PASS Data Entry: GET /volunteers
+PASS Data Entry: GET /campaigns
+PASS Data Entry: GET /assignments
+PASS Data Entry: GET /donors
+PASS Data Entry: GET /donations
+PASS Data Entry: GET /beneficiaries
+PASS Data Entry: GET /distributions
+PASS Data Entry: GET /staff
+PASS Data Entry: GET /reports/campaigns
+PASS Data Entry: GET /reports/donations
+PASS Data Entry: GET /reports/volunteers
+PASS Data Entry: GET /lookups/staff
+PASS Data Entry: GET /lookups/volunteers
+PASS Data Entry: GET /lookups/open-campaigns
+PASS Data Entry: GET /lookups/donors
+PASS Data Entry: GET /lookups/beneficiaries
+PASS Data Entry: GET /lookups/campaigns
+PASS Data Entry: GET /lookups/donations
+{"PASS":76,"FAIL":0,"SKIP":0}

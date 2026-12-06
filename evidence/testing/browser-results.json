@@ -1,0 +1,252 @@
+{
+  "summary": {
+    "PASS": 61,
+    "FAIL": 0
+  },
+  "results": [
+    {
+      "name": "Invalid login displays error",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator login",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator navigation permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Dashboard loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Volunteers loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Volunteers form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator volunteer edit and cancel (no save)",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Campaigns loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Campaigns form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Assignments loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Assignments form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Donors loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Donors form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Donations loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Donations form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Beneficiaries loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Beneficiaries form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Distributions loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Distributions form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Staff loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Staff form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator Reports loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator donations report renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator volunteers report renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator no uncaught browser errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator logout",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator login",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator navigation permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Dashboard loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Volunteers loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Volunteers form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Campaigns loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Campaigns form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Assignments loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Assignments form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Donations loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Donations form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Distributions loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator Distributions form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator direct restricted route redirects",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator no uncaught browser errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator logout",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry login",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry navigation permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Dashboard loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Volunteers loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Volunteers form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry volunteer edit and cancel (no save)",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Campaigns loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Campaigns form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Donors loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Donors form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Donations loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Donations form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Beneficiaries loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Beneficiaries form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Distributions loads and renders",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry Distributions form permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry direct restricted route redirects",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry no uncaught browser errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry logout",
+      "status": "PASS"
+    }
+  ]
+}

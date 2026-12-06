@@ -1,0 +1,62 @@
+PASS Invalid login displays error
+PASS Administrator login
+PASS Administrator navigation permissions
+PASS Administrator Dashboard loads and renders
+PASS Administrator Volunteers loads and renders
+PASS Administrator Volunteers form permissions
+PASS Administrator volunteer edit and cancel (no save)
+PASS Administrator Campaigns loads and renders
+PASS Administrator Campaigns form permissions
+PASS Administrator Assignments loads and renders
+PASS Administrator Assignments form permissions
+PASS Administrator Donors loads and renders
+PASS Administrator Donors form permissions
+PASS Administrator Donations loads and renders
+PASS Administrator Donations form permissions
+PASS Administrator Beneficiaries loads and renders
+PASS Administrator Beneficiaries form permissions
+PASS Administrator Distributions loads and renders
+PASS Administrator Distributions form permissions
+PASS Administrator Staff loads and renders
+PASS Administrator Staff form permissions
+PASS Administrator Reports loads and renders
+PASS Administrator donations report renders
+PASS Administrator volunteers report renders
+PASS Administrator no uncaught browser errors
+PASS Administrator logout
+PASS Coordinator login
+PASS Coordinator navigation permissions
+PASS Coordinator Dashboard loads and renders
+PASS Coordinator Volunteers loads and renders
+PASS Coordinator Volunteers form permissions
+PASS Coordinator Campaigns loads and renders
+PASS Coordinator Campaigns form permissions
+PASS Coordinator Assignments loads and renders
+PASS Coordinator Assignments form permissions
+PASS Coordinator Donations loads and renders
+PASS Coordinator Donations form permissions
+PASS Coordinator Distributions loads and renders
+PASS Coordinator Distributions form permissions
+PASS Coordinator direct restricted route redirects
+PASS Coordinator no uncaught browser errors
+PASS Coordinator logout
+PASS Data Entry login
+PASS Data Entry navigation permissions
+PASS Data Entry Dashboard loads and renders
+PASS Data Entry Volunteers loads and renders
+PASS Data Entry Volunteers form permissions
+PASS Data Entry volunteer edit and cancel (no save)
+PASS Data Entry Campaigns loads and renders
+PASS Data Entry Campaigns form permissions
+PASS Data Entry Donors loads and renders
+PASS Data Entry Donors form permissions
+PASS Data Entry Donations loads and renders
+PASS Data Entry Donations form permissions
+PASS Data Entry Beneficiaries loads and renders
+PASS Data Entry Beneficiaries form permissions
+PASS Data Entry Distributions loads and renders
+PASS Data Entry Distributions form permissions
+PASS Data Entry direct restricted route redirects
+PASS Data Entry no uncaught browser errors
+PASS Data Entry logout
+{"PASS":61,"FAIL":0}

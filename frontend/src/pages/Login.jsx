@@ -1,26 +1,8 @@
 import { useState } from 'react';
 import { useAuth } from '../AuthContext';
-
-export default function Login() {
-  const { login } = useAuth();
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-
-  async function submit(e) {
-    e.preventDefault();
-    setError('');
-    try { await login(username, password); }
-    catch (err) { setError(err.message); }
-  }
-
-  return (
-    <form className="card login" onSubmit={submit}>
-      <h2>FFP Management System</h2>
-      <input placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
-      <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-      {error && <p className="error">{error}</p>}
-      <button type="submit">Log in</button>
-    </form>
-  );
+export default function Login(){
+ const {login}=useAuth();
+ const [username,setUsername]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[show,setShow]=useState(false),[busy,setBusy]=useState(false);
+ async function submit(e){e.preventDefault();setError('');setBusy(true);try{await login(username,password);}catch(err){setError(err.message);}finally{setBusy(false);}}
+ return <main className="login-shell"><section className="login-story"><div className="login-brand"><img src="/ffp-logo.png" alt="FFP logo"/><span>Foundation Fighting Poverty</span></div><div className="login-message"><p className="eyebrow">PURPOSE IN EVERY ACTION</p><h1>You Donate,<br/><em>We Serve.</em></h1><p>Together, we can make Pakistan a better place.</p></div><svg className="leaf-art" viewBox="0 0 400 260" aria-hidden="true">{[-65,-35,0,35,65].map((a,i)=><ellipse key={a} cx="200" cy="105" rx="25" ry="85" transform={`rotate(${a} 200 250)`} fill={i%2?'#ff895f':'#48b9a7'} opacity=".45"/>)}<path d="M200 250V80" stroke="#b8e3d8" strokeWidth="2"/></svg><p className="login-foot">Fostering Hope for Pakistan</p></section><section className="login-side"><form className="premium-login" onSubmit={submit}><p className="eyebrow">FFP MANAGEMENT SYSTEM</p><h2>Welcome back</h2><p className="muted">Sign in to your operations workspace.</p><label>Username<input autoComplete="username" placeholder="Username" value={username} onChange={e=>setUsername(e.target.value)}/></label><label>Password<div className="password-field"><input autoComplete="current-password" type={show?'text':'password'} placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/><button type="button" onClick={()=>setShow(!show)} aria-label={show?'Hide password':'Show password'}>{show?'Hide':'Show'}</button></div></label>{error&&<p className="error" role="alert">{error}</p>}<button type="submit" disabled={busy}>Log in</button><p className="login-security">Authorized staff access only</p></form></section></main>;
 }

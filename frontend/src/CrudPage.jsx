@@ -1,3 +1,5 @@
+import { localToday, columnLabel, displayValue } from "./display";
+import StatusBadge from "./StatusBadge";
 // Reusable CRUD page: table + add/edit form + deactivate/delete + extra buttons.
 import { useEffect, useState } from 'react';
 import { api } from './api';
@@ -9,12 +11,22 @@ export const list = (d) =>
 
 const fmt = (v) =>
   v == null ? '' : typeof v === 'string' && /^\d{4}-\d\d-\d\dT/.test(v) ? v.slice(0, 10) : String(v);
-const today = () => new Date().toISOString().slice(0, 10);
+const today = localToday;
+const moduleCopy = {
+  Campaigns: ['campaign', 'Manage campaigns, budgets and assigned staff.'],
+  Assignments: ['assignment', 'Manage volunteer assignments and participation hours.'],
+  Donors: ['donor', 'Manage donor profiles and contact information.'],
+  Donations: ['donation', 'Review monetary and in-kind contributions.'],
+  Beneficiaries: ['beneficiary', 'Manage beneficiary profiles and eligibility.'],
+  Distributions: ['distribution', 'Review aid distributed to beneficiaries.'],
+  Staff: ['staff member', 'Manage staff records and access roles.'],
+};
 
 export default function CrudPage({
   title, endpoint, idKey, fields, manageRoles, canDelete = false,
   deactivate = false, hide = [], actions = [], hint = '',
 }) {
+  const [entity, description] = moduleCopy[title] || ["record", `Review records in ${title.toLowerCase()}.`];
   const { user } = useAuth();
   const canManage = manageRoles.includes(user.role);
   const blank = () => Object.fromEntries(fields.map((f) => [f.key, f.type === 'date' ? today() : f.default ?? '']));
@@ -101,34 +113,36 @@ export default function CrudPage({
   return (
     <>
       <h2>{title}</h2>
+      <p className="module-description">{description}</p>
       {error && <p className="error">{error}</p>}
       {canManage && (
-        <form className="card grid" onSubmit={save}>
+        <form className="card grid record-form" onSubmit={save}>
+          <h3 className="form-heading">{editingId ? `Edit ${entity}` : `Add ${entity}`}</h3>
           {visible.map((f) => <label key={f.key}>{f.label}{input(f)}</label>)}
           <div className="row">
-            <button type="submit">{editingId ? 'Update' : 'Add'}</button>
-            {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(blank()); }}>Cancel</button>}
+            <button type="submit">{editingId ? `Update ${entity}` : `${title === 'Donations' || title === 'Distributions' ? 'Record' : 'Add'} ${entity}`}</button>
+            {editingId && <button className="action-edit" type="button" onClick={() => { setEditingId(null); setForm(blank()); }}>Cancel</button>}
           </div>
           {hint && <p className="muted" style={{ gridColumn: '1 / -1' }}>{hint}</p>}
         </form>
       )}
-      <div className="scroll">
+      <div className="scroll record-table">
         <table>
           <thead>
-            <tr>{cols.map((c) => <th key={c}>{c.replace(/_/g, ' ')}</th>)}{canManage && <th>Actions</th>}</tr>
+            <tr>{cols.map((c) => <th key={c}>{columnLabel(c)}</th>)}{canManage && <th>Actions</th>}</tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r[idKey]}>
-                {cols.map((c) => <td key={c}>{fmt(r[c])}</td>)}
+                {cols.map((c) => <td key={c}>{c === "status" ? <StatusBadge value={r[c]}/> : displayValue(c, r[c])}</td>)}
                 {canManage && (
                   <td className="row">
-                    <button onClick={() => edit(r)}>Edit</button>
+                    <button className="action-edit" onClick={() => edit(r)}>Edit</button>
                     {deactivate && r.status === 'Active' && (
-                      <button onClick={() => call('PATCH', `${endpoint}/${r[idKey]}/deactivate`, 'Set to Inactive?')}>Deactivate</button>
+                      <button className="action-danger" onClick={() => call('PATCH', `${endpoint}/${r[idKey]}/deactivate`, 'Set to Inactive?')}>Deactivate</button>
                     )}
                     {canDelete && (
-                      <button onClick={() => call('DELETE', `${endpoint}/${r[idKey]}`, 'Delete this record?')}>Delete</button>
+                      <button className="action-danger" onClick={() => call('DELETE', `${endpoint}/${r[idKey]}`, 'Delete this record?')}>Delete</button>
                     )}
                     {actions.map((a) => (
                       <button key={a.label} onClick={() => a.run(r, setError, load)}>{a.label}</button>

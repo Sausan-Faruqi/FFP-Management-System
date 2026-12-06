@@ -1,21 +1,9 @@
-// Navbar (only links the role may use) + page area.
 import { NavLink } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-
-export default function Layout({ pages, children }) {
-  const { user, logout } = useAuth();
-  return (
-    <>
-      <nav className="nav">
-        <strong>FFP</strong>
-        {pages.map((p) => (
-          <NavLink key={p.path} to={p.path} end>{p.label}</NavLink>
-        ))}
-        <span className="spacer" />
-        <span>{user.full_name} ({user.role})</span>
-        <button onClick={logout}>Logout</button>
-      </nav>
-      <main className="page">{children}</main>
-    </>
-  );
+const paths={Dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Volunteers:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-4',Campaigns:'M4 22V3 M4 4h15l-3 5 3 5H4',Assignments:'M9 5h12 M9 12h12 M9 19h12 M3 5l1 1 2-2 M3 12l1 1 2-2 M3 19l1 1 2-2',Donors:'M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5z',Donations:'M3 6h18v12H3z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',Beneficiaries:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 22v-3a8 8 0 0 1 16 0v3',Distributions:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10',Staff:'M3 5h18v15H3z M7 9h4v4H7z M14 10h4 M14 14h4 M6 17h6',Reports:'M3 3v18h18 M7 16v-5 M12 16V6 M17 16V9'};
+const groups=[['Workspace',['Dashboard']],['Community & campaigns',['Volunteers','Campaigns','Assignments']],['Aid & resources',['Donors','Donations','Beneficiaries','Distributions']],['Administration',['Staff','Reports']]];
+export default function Layout({pages,children}){
+ const {user,logout}=useAuth();
+ const initials=user.full_name.split(' ').slice(0,2).map(n=>n[0]).join('');
+ return <div className="app-shell"><nav className="nav"><div className="brand"><img src="/ffp-logo.png" alt="Foundation Fighting Poverty"/><span>Management System</span></div>{groups.map(([name,labels])=>{const visible=pages.filter(p=>labels.includes(p.label));return visible.length>0&&<div className="nav-group" key={name}><div className="nav-group-label">{name}</div>{visible.map(p=><NavLink key={p.path} to={p.path} end><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[p.label]}/></svg>{p.label}</NavLink>)}</div>})}<div className="nav-account"><div className="account-line"><div className="avatar">{initials}</div><div><strong>{user.full_name}</strong><small>({user.role})</small></div></div><button onClick={logout}>Logout</button></div></nav><header className="topbar"><span>FFP / Operations workspace</span><span className="spacer"/><span className="top-motto">You Donate, We Serve.</span></header><main className="page">{children}</main></div>;
 }

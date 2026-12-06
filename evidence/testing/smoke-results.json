@@ -1,0 +1,314 @@
+{
+  "timestamp": "2026-12-06T20:27:52.955Z",
+  "counts": {
+    "PASS": 76,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "results": [
+    {
+      "name": "API health",
+      "status": "PASS"
+    },
+    {
+      "name": "Database connectivity",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous access rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid login rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: login",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /assignments",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /donors",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /beneficiaries",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /distributions",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /reports/campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /reports/donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /reports/volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /lookups/staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /lookups/volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /lookups/open-campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /lookups/donors",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /lookups/beneficiaries",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /lookups/campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: GET /lookups/donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: volunteers detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: campaigns detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: assignments detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: donors detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: donations detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: beneficiaries detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: distributions detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Administrator: staff detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Donation balance arithmetic",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: login",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /assignments",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /donors",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /beneficiaries",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /distributions",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /reports/campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /reports/donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /reports/volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /lookups/staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /lookups/volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /lookups/open-campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /lookups/donors",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /lookups/beneficiaries",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /lookups/campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Coordinator: GET /lookups/donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: login",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /assignments",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /donors",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /beneficiaries",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /distributions",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /reports/campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /reports/donations",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /reports/volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /lookups/staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /lookups/volunteers",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /lookups/open-campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /lookups/donors",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /lookups/beneficiaries",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /lookups/campaigns",
+      "status": "PASS"
+    },
+    {
+      "name": "Data Entry: GET /lookups/donations",
+      "status": "PASS"
+    }
+  ]
+}

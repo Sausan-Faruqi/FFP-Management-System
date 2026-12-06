@@ -1,0 +1,39 @@
+PASS Coordinator cannot create volunteer 
+PASS Data Entry cannot create campaign 
+PASS Volunteer create 
+PASS Volunteer update and read 
+PASS Duplicate phone rejected 
+PASS Missing volunteer name rejected 
+PASS Campaign create 
+PASS Campaign update 
+PASS Invalid campaign dates rejected 
+PASS Assignment create via procedure 
+PASS Duplicate assignment rejected 
+PASS Assignment hours update 
+PASS Assignment delete 
+PASS Volunteer soft deactivation 
+PASS Inactive volunteer assignment rejected 
+PASS Unreferenced campaign delete 
+PASS Donor create 
+PASS Donor update 
+PASS Beneficiary create 
+PASS Beneficiary update 
+PASS Monetary donation procedure 
+PASS In-kind donation procedure 
+PASS Negative donation rejected 
+PASS Missing in-kind description rejected 
+PASS Distribution procedure 
+PASS Excess distribution trigger 
+PASS Remaining balance after rejection 
+PASS Distribution update 
+PASS Donation reduction below distributed total rejected 
+PASS Linked donor deletion rejected 
+PASS Beneficiary soft deactivation 
+PASS Inactive beneficiary distribution rejected 
+PASS Unlinked donor create/delete 
+PASS Non-admin staff creation forbidden 
+PASS Staff create and hash hidden 
+PASS Staff update 
+PASS Staff password reset and login 
+PASS Staff delete 
+{"PASS":38,"FAIL":0,"SKIP":0}

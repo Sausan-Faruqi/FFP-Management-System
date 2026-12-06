@@ -387,7 +387,7 @@ Production deployment would require additional security measures, including rest
 ## 16. Contributors
 
 - Sausan Faruqi
-- Rehmeen
+- Rehmeen Ali
 
 **Course:** CS 341 — Database Systems
 

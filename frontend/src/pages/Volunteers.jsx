@@ -1,9 +1,11 @@
+import { localToday, displayValue } from "../display";
+import StatusBadge from "../StatusBadge";
 // Volunteers: list, add, edit, deactivate. Admin + Data Entry manage; Coordinator view only.
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
 
-const empty = { full_name: '', email: '', phone: '', city: '', region: '', join_date: new Date().toISOString().slice(0, 10) };
+const empty = () => ({ full_name: '', email: '', phone: '', city: '', region: '', join_date: localToday() });
 
 export default function Volunteers() {
   const { user } = useAuth();
@@ -27,7 +29,7 @@ export default function Volunteers() {
     try {
       if (editingId) await api(`/volunteers/${editingId}`, { method: 'PUT', body: JSON.stringify(form) });
       else await api('/volunteers', { method: 'POST', body: JSON.stringify(form) });
-      setForm(empty); setEditingId(null); load();
+      setForm(empty()); setEditingId(null); load();
     } catch (err) { setError(err.message); }   // shows trigger/constraint messages
   }
 
@@ -49,22 +51,24 @@ export default function Volunteers() {
   return (
     <>
       <h2>Volunteers</h2>
+      <p className="module-description">Manage volunteer profiles and participation eligibility.</p>
       {error && <p className="error">{error}</p>}
 
       {canManage && (
-        <form className="card grid" onSubmit={save}>
-          <input placeholder="Full name" value={form.full_name} onChange={set('full_name')} required />
-          <input placeholder="Email" value={form.email} onChange={set('email')} />
-          <input placeholder="Phone" value={form.phone} onChange={set('phone')} required />
-          <input placeholder="City" value={form.city} onChange={set('city')} />
-          <input placeholder="Region" value={form.region} onChange={set('region')} />
-          <input type="date" value={form.join_date} onChange={set('join_date')} />
+        <form className="card grid record-form" onSubmit={save}>
+          <h3 className="form-heading">{editingId ? "Edit volunteer" : "Add volunteer"}</h3>
+          <label>Full name<input placeholder="Full name" value={form.full_name} onChange={set('full_name')} required /></label>
+          <label>Email<input placeholder="Email" value={form.email} onChange={set('email')} /></label>
+          <label>Phone<input placeholder="Phone" value={form.phone} onChange={set('phone')} required /></label>
+          <label>City<input placeholder="City" value={form.city} onChange={set('city')} /></label>
+          <label>Region<input placeholder="Region" value={form.region} onChange={set('region')} /></label>
+          <label>Join date<input type="date" value={form.join_date} onChange={set('join_date')} /></label>
           <button type="submit">{editingId ? 'Update' : 'Add'} volunteer</button>
-          {editingId && <button type="button" onClick={() => { setEditingId(null); setForm(empty); }}>Cancel</button>}
+          {editingId && <button className="action-edit" type="button" onClick={() => { setEditingId(null); setForm(empty()); }}>Cancel</button>}
         </form>
       )}
 
-      <table>
+      <div className="scroll record-table"><table>
         <thead>
           <tr><th>ID</th><th>Name</th><th>Phone</th><th>City</th><th>Region</th><th>Joined</th><th>Status</th>{canManage && <th>Actions</th>}</tr>
         </thead>
@@ -72,17 +76,17 @@ export default function Volunteers() {
           {rows.map((v) => (
             <tr key={v.volunteer_id}>
               <td>{v.volunteer_id}</td><td>{v.full_name}</td><td>{v.phone}</td>
-              <td>{v.city}</td><td>{v.region}</td><td>{(v.join_date || '').slice(0, 10)}</td><td>{v.status}</td>
+              <td>{displayValue("city", v.city)}</td><td>{displayValue("region", v.region)}</td><td>{displayValue("join_date", v.join_date)}</td><td><StatusBadge value={v.status}/></td>
               {canManage && (
                 <td>
-                  <button onClick={() => edit(v)}>Edit</button>{' '}
-                  {v.status === 'Active' && <button onClick={() => deactivate(v.volunteer_id)}>Deactivate</button>}
+                  <button className="action-edit" onClick={() => edit(v)}>Edit</button>{' '}
+                  {v.status === 'Active' && <button className="action-danger" onClick={() => deactivate(v.volunteer_id)}>Deactivate</button>}
                 </td>
               )}
             </tr>
           ))}
         </tbody>
-      </table>
+      </table>{!rows.length && <p className="muted">No records.</p>}</div>
     </>
   );
 }
